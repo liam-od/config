@@ -2,6 +2,7 @@ local conform = require("conform")
 
 conform.setup({
 	formatters_by_ft = {
+		go = { "goimports" },
 		lua = { "stylua" },
 		yaml = { "prettierd" },
 		["yaml.ansible"] = { "prettierd" },
@@ -25,6 +26,7 @@ conform.setup({
 		end
 
 		local enabled = {
+			go = true,
 			lua = true,
 			yaml = true,
 			["yaml.ansible"] = true,

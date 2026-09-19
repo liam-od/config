@@ -24,10 +24,10 @@ After setup, run these commands as your normal user to install Herdr's Pi integr
 
 ```bash
 herdr integration install pi
-npx skills add herdrdev/herdr --skill herdr -g --agent pi
+npx skills add herdrdev/herdr --skill herdr -g
 ```
 
-Follow any installer prompts, then restart Pi.
+When prompted, use the recommended symlink installation. The Skills CLI keeps the canonical skill in `~/.agents/skills/` and links it into agent-specific directories where required; Pi also reads the canonical directory directly. Then restart Pi.
 
 ### Keyboard
 

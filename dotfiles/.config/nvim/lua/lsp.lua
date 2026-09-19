@@ -48,6 +48,18 @@ vim.diagnostic.config({
 	},
 })
 
+vim.lsp.config("gopls", {
+	cmd = { "gopls" },
+	filetypes = { "go", "gomod", "gowork", "gotmpl" },
+	root_markers = { "go.work", "go.mod", ".git" },
+	settings = {
+		gopls = {
+			semanticTokens = true,
+			staticcheck = true,
+		},
+	},
+})
+
 vim.lsp.config("lua_ls", {
 	cmd = { "lua-language-server" },
 	filetypes = { "lua" },
@@ -113,6 +125,7 @@ vim.lsp.config("texlab", {
 })
 
 vim.lsp.enable({
+	"gopls",
 	"lua_ls",
 	"pyright",
 	"ruff",
