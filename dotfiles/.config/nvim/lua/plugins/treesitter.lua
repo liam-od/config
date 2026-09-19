@@ -1,5 +1,6 @@
 local languages = {
 	css = "css",
+	go = "go",
 	html = "html",
 	javascript = "javascript",
 	javascriptreact = "javascript",

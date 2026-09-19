@@ -23,7 +23,7 @@ alias ls='eza --all --icons=auto --classify=auto --hyperlink=auto --group-direct
 alias tree='eza --tree --level=2 --icons=auto --hyperlink=auto --group-directories-first'
 alias vim="nvim"
 alias gs="git status"
-alias gd="git diff"
-alias gl="git log"
+alias gd="hunk diff"
+alias gl="lazygit log"
 
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
