@@ -7,6 +7,7 @@ vim.pack.add({
 	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/nvim-treesitter/nvim-treesitter",
 	"https://github.com/stevearc/conform.nvim",
+	"https://github.com/windwp/nvim-autopairs",
 })
 
 require("editor")
@@ -17,3 +18,4 @@ require("plugins.colorscheme")
 require("plugins.mini")
 require("plugins.lualine")
 require("plugins.formatting")
+require("plugins.pairs")

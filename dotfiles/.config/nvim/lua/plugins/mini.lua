@@ -2,8 +2,6 @@ local icons = require("mini.icons")
 icons.setup()
 icons.mock_nvim_web_devicons()
 
-require("mini.pairs").setup()
-
 vim.env.RIPGREP_CONFIG_PATH = vim.fn.stdpath("config") .. "/ripgreprc"
 
 local pick = require("mini.pick")
