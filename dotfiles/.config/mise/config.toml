@@ -2,6 +2,7 @@
 ansible-core = "latest"
 atuin = "latest"
 bitwarden = "latest"
+claude = "latest"
 eza = "latest"
 fd = "latest"
 fzf = "latest"
@@ -30,3 +31,6 @@ stylua = "latest"
 tree-sitter = "latest"
 uv = "latest"
 zoxide = "latest"
+
+[settings]
+registry_floating = true
