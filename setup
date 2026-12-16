@@ -1,49 +1,65 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$repo_dir"
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 mise="$HOME/.local/bin/mise"
-config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/mise"
-config="$config_dir/config.toml"
-source_config="$repo_dir/dotfiles/.config/mise/config.toml"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/mise/config.toml"
 
-# Do not replace an existing user configuration.
-if [[ -e "$config" || -L "$config" ]]; then
-    if [[ ! -L "$config" || "$(readlink -f -- "$config")" != "$source_config" ]]; then
-        printf 'Existing mise config: %s\nBack it up or merge it before running setup.\n' "$config" >&2
+check_local_config() {
+    local path missing=0
+    for path in host_vars/localhost.yml dotfiles/.ssh/config; do
+        if [[ ! -f "$path" || ! -r "$path" ]]; then
+            printf 'Missing or unreadable local config: %s\n' "$path" >&2
+            missing=1
+        fi
+    done
+    if (( missing )); then
+        printf 'See "Prepare local configuration" in README.md before running setup.\n' >&2
         exit 1
     fi
-fi
+}
 
-# Ubuntu bootstrap prerequisites, also needed for subsequent tool downloads.
-if ! command -v curl >/dev/null 2>&1 ||
-    [[ ! -r /etc/ssl/certs/ca-certificates.crt || ! -s /etc/ssl/certs/ca-certificates.crt ]]; then
-    printf 'Missing curl or the system CA certificate bundle. Run:\n  sudo apt update && sudo apt install -y curl ca-certificates\n' >&2
-    exit 1
-fi
+install_mise() {
+    local source="$PWD/dotfiles/.config/mise/config.toml"
 
-if [[ ! -x "$mise" ]]; then
-    installer="$(mktemp)"
-    trap 'rm -f -- "$installer"' EXIT
-    curl --fail --silent --show-error --location https://mise.run --output "$installer"
-    MISE_INSTALL_PATH="$mise" sh "$installer"
-    rm -f -- "$installer"
-    trap - EXIT
-fi
+    if [[ ! -x "$mise" ]]; then
+        curl -fsSL https://mise.run | sh
+    fi
 
-mkdir -p -- "$config_dir"
-if [[ ! -L "$config" ]]; then
-    ln -s -- "$source_config" "$config"
-fi
+    mkdir -p "$(dirname "$config")"
 
-"$mise" install
-"$mise" exec -- ansible-galaxy collection install --requirements-file requirements.yml
+    if [[ ! -L "$config" || ! "$config" -ef "$source" ]]; then
+        ln -sT "$source" "$config"
+    fi
 
-# https://github.com/ansible/ansible/issues/87423
-if [[ -x /usr/bin/sudo.ws && -z "${ANSIBLE_BECOME_EXE:-}" ]]; then
-    export ANSIBLE_BECOME_EXE=/usr/bin/sudo.ws
-fi
+    "$mise" install
+}
 
-exec "$mise" exec -- ansible-playbook playbook.yml --ask-become-pass "$@"
+install_ansible() {
+    "$mise" exec -- ansible-galaxy collection install -r requirements.yml
+    exec "$mise" exec -- ansible-playbook playbook.yml --ask-become-pass "$@"
+}
+
+case "${1-}" in
+    '')
+        install_mise
+        ;;
+    --ansible)
+        shift
+        if [[ ! -x "$mise" ]]; then
+            printf 'Run ./setup first to install mise and its tools.\n' >&2
+            exit 1
+        fi
+        check_local_config
+        install_ansible "$@"
+        ;;
+    -h|--help)
+        printf 'Usage: ./setup                 Install mise and its tools\n'
+        printf '       ./setup --ansible [...] Run Ansible after preparing local configuration\n'
+        ;;
+    *)
+        printf 'Unknown argument: %s (see ./setup --help)\n' "$1" >&2
+        exit 2
+        ;;
+esac

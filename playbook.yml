@@ -23,5 +23,8 @@
     - role: gnome
       tags: gnome
 
+    - role: pop-os
+      tags: pop-os
+
     - role: git
       tags: git
