@@ -11,6 +11,7 @@ eval "$(mise activate zsh)"
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh --cmd cd)"
 eval "$(atuin init zsh)"
+eval "$(direnv hook zsh)"
 
 export EDITOR="$(mise which nvim)"
 export VISUAL="$EDITOR"

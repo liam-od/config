@@ -1,0 +1,10 @@
+---
+pop_os_keyboard_xkb_options:
+  - lv3:ralt_switch
+  - compose:rctrl
+  - caps:escape
+pop_os_keyboard_repeat_rate: 125
+pop_os_keyboard_repeat_delay: 180
+
+pop_os_xkb_entry: cosmic/com.system76.CosmicComp/v1/xkb_config
+pop_os_xkb_path: "{{ lookup('env', 'XDG_CONFIG_HOME') or (user_home ~ '/.config') }}/{{ pop_os_xkb_entry }}"
