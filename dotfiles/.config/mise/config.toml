@@ -31,6 +31,7 @@ uv = "latest"
 zoxide = "latest"
 direnv = "latest"
 pi = "latest"
+gh = "latest"
 
 [settings]
 registry_floating = true
